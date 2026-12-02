@@ -1,5 +1,5 @@
-INFO [main] k.i.springlab.lifecycle.LifecycleDemo : LIFECYCLE >> 2026-12-02 13:38:24 1. Constructor called
-INFO [main] k.i.springlab.lifecycle.LifecycleDemo : LIFECYCLE >> 2026-12-02 13:38:24 2. @PostConstruct executed
+INFO [main] k.i.springlab.lifecycle.LifecycleDemo : LIFECYCLE >> 2026-12-02 13:46:39 1. Constructor called
+INFO [main] k.i.springlab.lifecycle.LifecycleDemo : LIFECYCLE >> 2026-12-02 13:46:39 2. @PostConstruct executed
 INFO [main] kz.iitu.springlab.notify.HtmlNotifier : HtmlNotifier initialised: messages will be sent as escaped HTML paragraphs
-INFO [main] kz.iitu.springlab.SpringLabApplication : Started SpringLabApplication in 2.031 seconds (process running for 2.555)
-INFO [ionShutdownHook] k.i.springlab.lifecycle.LifecycleDemo : LIFECYCLE >> 2026-12-02 13:38:26 3. @PreDestroy executed
+INFO [main] kz.iitu.springlab.SpringLabApplication : Started SpringLabApplication in 1.463 seconds (process running for 1.859)
+INFO [ionShutdownHook] k.i.springlab.lifecycle.LifecycleDemo : LIFECYCLE >> 2026-12-02 13:46:41 3. @PreDestroy executed

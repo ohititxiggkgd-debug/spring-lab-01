@@ -1,9 +1,9 @@
 $ curl -s 'http://localhost:8080/api/lab2/custom?text=Hello%20IITU'
-{"channel":"html","result":"<p>Hello IITU</p>"}
+{"result":"<p>Hello IITU</p>","channel":"html"}
 
 $ curl -s 'http://localhost:8080/api/lab2/custom?text=%3Cscript%3Ealert(1)%3C/script%3E'
-{"channel":"html","result":"<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>"}
+{"result":"<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>","channel":"html"}
 
 $ curl -s 'http://localhost:8080/api/lab2/custom?text=a%20%3C%20b%20%26%26%20b%20%3E%20c'
-{"channel":"html","result":"<p>a &lt; b &amp;&amp; b &gt; c</p>"}
+{"result":"<p>a &lt; b &amp;&amp; b &gt; c</p>","channel":"html"}
 

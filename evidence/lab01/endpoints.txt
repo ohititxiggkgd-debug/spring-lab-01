@@ -2,23 +2,23 @@ $ curl -i -s 'http://localhost:8080/api/hello'
 HTTP/1.1 200 
 Content-Type: application/json
 Content-Length: 109
-Date: Wed, 02 Dec 2026 13:37:59 GMT
+Date: Wed, 02 Dec 2026 13:46:20 GMT
 
-{"message":"Hello, world!","owner":"Myrzabasov Yerasyl, IS-2501","timestamp":"2026-12-02T13:37:59.752368813"}
+{"message":"Hello, world!","owner":"Myrzabasov Yerasyl, IS-2501","timestamp":"2026-12-02T13:46:20.377544063"}
 
 $ curl -i -s 'http://localhost:8080/api/hello?name=IITU'
 HTTP/1.1 200 
 Content-Type: application/json
 Content-Length: 108
-Date: Wed, 02 Dec 2026 13:37:59 GMT
+Date: Wed, 02 Dec 2026 13:46:20 GMT
 
-{"message":"Hello, IITU!","owner":"Myrzabasov Yerasyl, IS-2501","timestamp":"2026-12-02T13:37:59.812469991"}
+{"message":"Hello, IITU!","owner":"Myrzabasov Yerasyl, IS-2501","timestamp":"2026-12-02T13:46:20.425808332"}
 
 $ curl -i -s 'http://localhost:8080/api/info'
 HTTP/1.1 200 
 Content-Type: application/json
 Content-Length: 77
-Date: Wed, 02 Dec 2026 13:37:59 GMT
+Date: Wed, 02 Dec 2026 13:46:20 GMT
 
 {"owner":"Myrzabasov Yerasyl, IS-2501","javaVersion":"25.0.5.1","cpuCores":4}
 
@@ -26,15 +26,15 @@ $ curl -i -s 'http://localhost:8080/'
 HTTP/1.1 404 
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Wed, 02 Dec 2026 13:37:59 GMT
+Date: Wed, 02 Dec 2026 13:46:20 GMT
 
-{"timestamp":"2026-12-02T13:37:59.842Z","status":404,"error":"Not Found","path":"/"}
+{"timestamp":"2026-12-02T13:46:20.449Z","status":404,"error":"Not Found","path":"/"}
 
 $ curl -i -s 'http://localhost:8080/api/none'
 HTTP/1.1 404 
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Wed, 02 Dec 2026 13:37:59 GMT
+Date: Wed, 02 Dec 2026 13:46:20 GMT
 
-{"timestamp":"2026-12-02T13:37:59.863Z","status":404,"error":"Not Found","path":"/api/none"}
+{"timestamp":"2026-12-02T13:46:20.463Z","status":404,"error":"Not Found","path":"/api/none"}
 

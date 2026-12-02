@@ -1,10 +1,10 @@
 $ java -cp w/lab10/target/spring-lab-01-0.0.1-SNAPSHOT.jar -Dloader.main=kz.iitu.springlab.security.PasswordHashGenerator org.springframework.boot.loader.launch.PropertiesLauncher
-$2a$10$2k5Uh.xTOw1tnhNIrTuq4eppHu4jLR6b2z4wUXtH0d2.6NhYh12ve
-$2a$10$BTG/5H5ER4pO7sLGxTsAueCKVuxCnOl1S/goVOhMnPBosxrNudh46
+$2a$10$zPSjja4C7myTU7Y2Mga0UOPCbnL0v96R5OFmrPxucKI93t4jGZJyO
+$2a$10$oPcbR2d8OLGa0sKDJYoKqeGQi7e5vyB8wb53HQ12pMputI9DrgiAG
 
 
 $ java -cp w/lab10/target/spring-lab-01-0.0.1-SNAPSHOT.jar -Dloader.main=kz.iitu.springlab.security.PasswordHashGenerator org.springframework.boot.loader.launch.PropertiesLauncher
-$2a$10$0yuVZT82Cp0HpnxEcS0exeDQfSdXC/wMaLaKymvok4mEzK8S7wa4q
-$2a$10$Q2tb4M051qA5ZsV4uFv.Te9LOOsS45C0wi6WqSBCBuT0IckJCtL9q
+$2a$10$b260GLzv4pZi3RaFaOoBOedOK0bCd8GC2qobD0dmssMPSm7UC33BK
+$2a$10$0ery/Wy65VbMdhI17pgkX.7US4zi2Q9NQVj.PR8cPdEFueroHJsNO
 
 

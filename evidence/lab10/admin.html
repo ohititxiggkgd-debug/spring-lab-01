@@ -1,1 +1,27 @@
-{"timestamp":"2026-12-02T13:42:16.835Z","status":401,"error":"Unauthorized","path":"/admin"}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Administration</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<h1>Administration — users</h1>
+<p>Logged in as <b>admin</b> <span>[ROLE_ADMIN, ROLE_USER]</span></p>
+<table>
+    <tr><th>Username</th><th>Roles</th><th>Enabled</th></tr>
+    <tr>
+        <td>admin</td>
+        <td>ADMIN, USER</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>user</td>
+        <td>USER</td>
+        <td>yes</td>
+    </tr>
+</table>
+<p><a href="/books">Catalogue</a></p>
+<form action="/logout" method="post"><input type="hidden" name="_csrf" value="mL4nhOFbSzgU3Uph_yGELiA9AHelML3Cd8uW_3yjcIBOghyO-oYet9dtc145uSgFngywHkRbLU6RUdzvTvP0yhjGFLR74H6-"/><button type="submit">Log out</button></form>
+</body>
+</html>

@@ -1,0 +1,4 @@
+$ curl -s -i -b /tmp/u http://localhost:8080/admin | head -1
+HTTP/1.1 403 
+
+

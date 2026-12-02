@@ -1,7 +1,7 @@
 $ curl -s -X DELETE 'http://localhost:8080/api/lab4/item/5'
 Removed item no. 5
 
-INFO [nio-8080-exec-4] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] start CATALOG_REMOVE at 2026-12-02T13:41:21.948310302Z
+INFO [nio-8080-exec-4] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] start CATALOG_REMOVE at 2026-12-02T13:49:20.110264582Z
 INFO [nio-8080-exec-4] kz.iitu.springlab.aspect.LoggingAspect : [LOG] -> CatalogService.remove(..) args=[5]
 INFO [nio-8080-exec-4] kz.iitu.springlab.aspect.TimingAspect : [TIME] CatalogService.remove(..) — 0 ms
 INFO [nio-8080-exec-4] kz.iitu.springlab.aspect.LoggingAspect : [LOG] <- remove returned Removed item no. 5

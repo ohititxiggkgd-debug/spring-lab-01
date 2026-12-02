@@ -1,1 +1,107 @@
-{"timestamp":"2026-12-02T13:42:16.809Z","status":401,"error":"Unauthorized","path":"/books"}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<!-- the view knows who is looking at it; hiding links is a courtesy, the server rules are the control -->
+<div class="whoami">
+    
+    <span>
+        <b>admin</b> <span>[ROLE_ADMIN, ROLE_USER]</span>
+    </span>
+    <a href="/admin">Administration</a>
+    <form action="/logout" method="post" style="display:inline"><input type="hidden" name="_csrf" value="RxIlM5Jm6zMycyK4KYJHxLmUvbnDP98FuPfv5vQXErvZF7W3JSocAKRQ01UfF0DcSK9z9N3ykID3Xr4ogc-N05Bydo_sddeH"/>
+        <button type="submit">Log out</button>
+    </form>
+</div>
+
+<p class="flash">Book «Genuine» has been added</p>
+
+<form class="filter" method="get" action="/books">
+    <input type="text" name="author" placeholder="Filter by author" value="">
+    <button type="submit">Filter</button>
+    <a href="/books">Reset</a>
+</form>
+
+<table>
+    <tr><th>#</th><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Available</th></tr>
+    <tr>
+        <td>1</td>
+        <td>Effective Java</td>
+        <td>Joshua Bloch</td>
+        <td>TECH</td>
+        <td>2018</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Clean Code</td>
+        <td>Robert Martin</td>
+        <td>TECH</td>
+        <td>2008</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Spring in Action</td>
+        <td>Craig Walls</td>
+        <td>TECH</td>
+        <td>2022</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Dune</td>
+        <td>Frank Herbert</td>
+        <td>FANTASY</td>
+        <td>1965</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Sapiens</td>
+        <td>Yuval Harari</td>
+        <td>HISTORY</td>
+        <td>2011</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Admin book</td>
+        <td>Unknown</td>
+        <td>TECH</td>
+        <td>2024</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Genuine</td>
+        <td>Unknown</td>
+        <td>NOVEL</td>
+        <td>2020</td>
+        <td>yes</td>
+    </tr>
+</table>
+
+<h2>Add a book</h2>
+<form class="create" method="post" action="/books"><input type="hidden" name="_csrf" value="RxIlM5Jm6zMycyK4KYJHxLmUvbnDP98FuPfv5vQXErvZF7W3JSocAKRQ01UfF0DcSK9z9N3ykID3Xr4ogc-N05Bydo_sddeH"/>
+    <input type="text" name="title" placeholder="Title" required>
+    <input type="text" name="author" placeholder="Author" required>
+    <select name="genre">
+        <option value="NOVEL">NOVEL</option>
+        <option value="TECH">TECH</option>
+        <option value="SCIENCE">SCIENCE</option>
+        <option value="HISTORY">HISTORY</option>
+        <option value="FANTASY">FANTASY</option>
+        <option value="OTHER">OTHER</option>
+    </select>
+    <input type="number" name="year" placeholder="Year" min="1450" max="2100" required>
+    <button type="submit">Add</button>
+</form>
+</body>
+</html>

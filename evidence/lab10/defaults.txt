@@ -1,13 +1,16 @@
-$ curl -s -i http://localhost:8080/books | head -4
+$ curl -s -i -H 'Accept: text/html' http://localhost:8080/books | grep -E '^(HTTP|Location)'   # a browser
+HTTP/1.1 302 
+Location: http://localhost:8080/login
+
+
+$ curl -s -i http://localhost:8080/books | grep -E '^(HTTP|WWW-Authenticate)'   # a client without Accept: text/html
 HTTP/1.1 401 
-Set-Cookie: JSESSIONID=0DC6985CA22BB91DBF62FED2C102FDF0; Path=/; HttpOnly
 WWW-Authenticate: Basic realm="Realm", charset="UTF-8"
-X-Content-Type-Options: nosniff
 
 
 $ curl -s -i http://localhost:8080/api/books | head -6
 HTTP/1.1 401 
-Set-Cookie: JSESSIONID=85A32707EB5C6340C94CC6EF3DD3AA56; Path=/; HttpOnly
+Set-Cookie: JSESSIONID=35C882381CE714B328C96046E1DF5912; Path=/; HttpOnly
 WWW-Authenticate: Basic realm="Realm", charset="UTF-8"
 X-Content-Type-Options: nosniff
 X-XSS-Protection: 0
@@ -15,5 +18,5 @@ Cache-Control: no-cache, no-store, max-age=0, must-revalidate
 
 
 --- log:
-Using generated security password: e410952b-77ef-4c2e-a196-a05d0f686939
+Using generated security password: 4816f9e3-f1cd-44a9-9a86-e621d7577902
 

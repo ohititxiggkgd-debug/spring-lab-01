@@ -3,6 +3,6 @@ $ docker run --rm --network host redis:7-alpine redis-cli KEYS 'reviews*'   # th
 
 
 $ curl -s -u user:user123 http://localhost:8080/api/books/4/reviews | head -c 300
-[{"id":2,"bookId":4,"reader":"admin","rating":4,"text":"Classic science fiction","createdAt":"2026-12-02T13:42:10.285562Z"}]
+[{"id":4,"bookId":4,"reader":"user","rating":4,"text":"self-invocation","createdAt":"2026-12-02T13:50:30.479741Z"},{"id":3,"bookId":4,"reader":"user","rating":5,"text":"async","createdAt":"2026-12-02T13:50:27.225133Z"},{"id":2,"bookId":4,"reader":"admin","rating":4,"text":"Classic science fiction","
 
 SQL selects on review in the log: 1   <- read after the write: SQL again

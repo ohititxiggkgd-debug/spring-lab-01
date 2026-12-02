@@ -1,15 +1,19 @@
-$ curl -s -i -c /tmp/r -b /tmp/r -X POST http://localhost:8080/login -d 'username=user&password=user123&remember-me=on&_csrf=' | grep -i -E '^(HTTP|Location|Set-Cookie)'
-HTTP/1.1 403 
+$ curl -s -i -c /tmp/r -b /tmp/r -X POST http://localhost:8080/login -d 'username=user&password=user123&remember-me=on&_csrf=O4DrP6YXbs02lhtUyDBuyHUjxcnhJ0ABE2809j2fHl23DkLsX-TcXp8mCKwbpS0x-h1a8UAV6KjTH3AsIltSxVv5eG3WNiGN' | grep -i -E '^(HTTP|Location|Set-Cookie)'
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=B1D13334DDDF1DC5E53314B29FB12AD2; Path=/; HttpOnly
+Set-Cookie: remember-me=Yjk2cTNLS2VxUnM0aFdBWlolMkJNZHh3JTNEJTNEOmdyT2c5MU9qJTJGJTJCSWJ2bVYwcmpCQWxRJTNEJTNE; Expires=Wed, 16 Dec 2026 13:50:03 GMT; Max-Age=1209600; Path=/; HttpOnly
+Location: http://localhost:8080/
 
 
 $ psql -h localhost -U springlab -d springlab -c 'select username, series, token, last_used from persistent_logins;'
- username | series | token | last_used 
-----------+--------+-------+-----------
-(0 rows)
+ username |          series          |          token           |        last_used        
+----------+--------------------------+--------------------------+-------------------------
+ user     | b96q3KKeqRs4hWAZZ+Mdxw== | grOg91Oj/+IbvmV0rjBAlQ== | 2026-12-02 13:50:03.874
+(1 row)
 
 
 
-$ curl -s -o /dev/null -w '%{http_code}\n' -H 'Cookie: remember-me=' http://localhost:8080/books   # no JSESSIONID, only the remember-me cookie
-401
+$ curl -s -o /dev/null -w '%{http_code}\n' -H 'Cookie: remember-me=Yjk2cTNLS2VxUnM0aFdBWlolMkJNZHh3JTNEJTNEOmdyT2c5MU9qJTJGJTJCSWJ2bVYwcmpCQWxRJTNEJTNE' http://localhost:8080/books   # no JSESSIONID, only the remember-me cookie
+200
 
 

@@ -2,7 +2,7 @@ $ psql -h localhost -U springlab -d springlab -c "update app_user set enabled = 
 UPDATE 1
 
 
-login user/user123 while disabled: 403 -> 
+login user/user123 while disabled: 302 -> http://localhost:8080/login?error
 $ psql -h localhost -U springlab -d springlab -c "update app_user set enabled = true where username = 'user';"
 UPDATE 1
 

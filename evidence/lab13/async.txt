@@ -1,9 +1,13 @@
-$ curl -s -o /dev/null -w 'HTTP %{http_code} in %{time_total} s\n' -b /tmp/s -H 'X-CSRF-TOKEN: ' -H 'Content-Type: application/json' -X POST http://localhost:8080/api/books/4/reviews -d '{"rating":5,"text":"async"}'
-HTTP 403 in 0.005751 s
+$ curl -s -o /dev/null -w 'HTTP %{http_code} in %{time_total} s\n' -b /tmp/s -H 'X-CSRF-TOKEN: 4gI37Zyi9JSElNUY7V9fmW03QNEst-PjsEIPon_qGXc40xAJ1DAP3KSbw6Gp8uB62XJroFoHbbMdj9XOgCA6xh2JfBIB5SY7' -H 'Content-Type: application/json' -X POST http://localhost:8080/api/books/4/reviews -d '{"rating":5,"text":"async"}'
+HTTP 201 in 0.059835 s
 
 
+INFO [async-1] k.i.s.review.ReviewNotificationService : sending new-review notification for review 3 on async-1
+INFO [async-1] k.i.s.review.ReviewNotificationService : notification for review 3 sent
 
-$ curl -s -o /dev/null -w 'HTTP %{http_code} in %{time_total} s\n' -b /tmp/s -H 'X-CSRF-TOKEN: ' -H 'Content-Type: application/json' -X POST 'http://localhost:8080/api/books/4/reviews?selfInvocation=true' -d '{"rating":4,"text":"self-invocation"}'
-HTTP 403 in 0.005775 s
+$ curl -s -o /dev/null -w 'HTTP %{http_code} in %{time_total} s\n' -b /tmp/s -H 'X-CSRF-TOKEN: 4gI37Zyi9JSElNUY7V9fmW03QNEst-PjsEIPon_qGXc40xAJ1DAP3KSbw6Gp8uB62XJroFoHbbMdj9XOgCA6xh2JfBIB5SY7' -H 'Content-Type: application/json' -X POST 'http://localhost:8080/api/books/4/reviews?selfInvocation=true' -d '{"rating":4,"text":"self-invocation"}'
+HTTP 201 in 2.011419 s
 
 
+INFO [nio-8080-exec-2] k.i.s.review.ReviewNotificationService : sending new-review notification for review 4 on http-nio-8080-exec-2
+INFO [nio-8080-exec-2] k.i.s.review.ReviewNotificationService : notification for review 4 sent

@@ -1,10 +1,10 @@
 $ curl -i -s -c /tmp/c5 -X POST http://localhost:8080/books -d 'title=Java Precisely&author=Sestoft&year=2016' | head -6
 HTTP/1.1 302 
-Set-Cookie: JSESSIONID=710012B50B8D712A4F9F5B0C4F721C24; Path=/; HttpOnly
-Location: http://localhost:8080/books;jsessionid=710012B50B8D712A4F9F5B0C4F721C24
+Set-Cookie: JSESSIONID=0973D13B77E48B444864A85735229B2E; Path=/; HttpOnly
+Location: http://localhost:8080/books;jsessionid=0973D13B77E48B444864A85735229B2E
 Content-Language: en
 Content-Length: 0
-Date: Wed, 02 Dec 2026 13:41:38 GMT
+Date: Wed, 02 Dec 2026 13:49:33 GMT
 
 
 $ curl -s -b /tmp/c5 http://localhost:8080/books | grep -o '<p class="flash">[^<]*</p>'

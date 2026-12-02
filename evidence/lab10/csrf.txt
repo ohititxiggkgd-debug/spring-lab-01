@@ -1,11 +1,13 @@
 $ curl -s -b /tmp/a http://localhost:8080/books | grep -o '<input type="hidden" name="_csrf" value="[^"]*"/>' | head -1
+<input type="hidden" name="_csrf" value="7O3o2nxvJhp0XJMjTCwo-_OMU-BeGkXOlx8dUL2XGswhte6WjtXR6UpZHnxZOPFHLQEcy5fqftlqeyTjrid_ZdnyfvgU14ym"/>
 
 
 $ curl -s -i -b /tmp/a -X POST http://localhost:8080/books -d 'title=Forged&genre=NOVEL&year=2020' | head -1
 HTTP/1.1 403 
 
 
-$ curl -s -i -b /tmp/a -X POST http://localhost:8080/books -d "title=Genuine&genre=NOVEL&year=2020&_csrf=" | grep -E '^(HTTP|Location)'
-HTTP/1.1 403 
+$ curl -s -i -b /tmp/a -X POST http://localhost:8080/books -d "title=Genuine&genre=NOVEL&year=2020&_csrf=F3Kl07Ihazr3X1lUr33cLQppj_lwbD8EDHK_IEJcpuPrAwgYdUqc4IQXU1zaOzswzlDoHW4PosBEDV4pNUrdFSY5wtfeYWoo" | grep -E '^(HTTP|Location)'
+HTTP/1.1 302 
+Location: http://localhost:8080/books
 
 

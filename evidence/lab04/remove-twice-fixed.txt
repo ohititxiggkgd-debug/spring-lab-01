@@ -2,15 +2,15 @@ $ curl -s 'http://localhost:8080/api/lab4/remove-twice-fixed/5'
 Removed item no. 5; Removed item no. 6
 
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.LoggingAspect : [LOG] -> CatalogService.removeTwiceFixed(..) args=[5]
-INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] start CATALOG_REMOVE at 2026-12-02T13:41:23.394208592Z
+INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] start CATALOG_REMOVE at 2026-12-02T13:49:21.548421352Z
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.LoggingAspect : [LOG] -> CatalogService.remove(..) args=[5]
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.TimingAspect : [TIME] CatalogService.remove(..) — 0 ms
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.LoggingAspect : [LOG] <- remove returned Removed item no. 5
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] CATALOG_REMOVE success
-INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] start CATALOG_REMOVE at 2026-12-02T13:41:23.394976089Z
+INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] start CATALOG_REMOVE at 2026-12-02T13:49:21.548942027Z
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.LoggingAspect : [LOG] -> CatalogService.remove(..) args=[6]
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.TimingAspect : [TIME] CatalogService.remove(..) — 0 ms
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.LoggingAspect : [LOG] <- remove returned Removed item no. 6
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] CATALOG_REMOVE success
-INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.TimingAspect : [TIME] CatalogService.removeTwiceFixed(..) — 2 ms
+INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.TimingAspect : [TIME] CatalogService.removeTwiceFixed(..) — 1 ms
 INFO [nio-8080-exec-6] kz.iitu.springlab.aspect.LoggingAspect : [LOG] <- removeTwiceFixed returned Removed item no. 5; Removed item no. 6

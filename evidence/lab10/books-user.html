@@ -1,1 +1,94 @@
-{"timestamp":"2026-12-02T13:42:16.822Z","status":401,"error":"Unauthorized","path":"/books"}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<!-- the view knows who is looking at it; hiding links is a courtesy, the server rules are the control -->
+<div class="whoami">
+    
+    <span>
+        <b>user</b> <span>[ROLE_USER]</span>
+    </span>
+    
+    <form action="/logout" method="post" style="display:inline"><input type="hidden" name="_csrf" value="hgYF7q9a96iZYC_7nNuP0IEPIDB_7Snz0FAHJ8-YQz80aEds52A03Zk4xJq0VhedqPa7teU7DVJG3RHe5mQ1Qf35dFlQDn9c"/>
+        <button type="submit">Log out</button>
+    </form>
+</div>
+
+
+
+<form class="filter" method="get" action="/books">
+    <input type="text" name="author" placeholder="Filter by author" value="">
+    <button type="submit">Filter</button>
+    <a href="/books">Reset</a>
+</form>
+
+<table>
+    <tr><th>#</th><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Available</th></tr>
+    <tr>
+        <td>1</td>
+        <td>Effective Java</td>
+        <td>Joshua Bloch</td>
+        <td>TECH</td>
+        <td>2018</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Clean Code</td>
+        <td>Robert Martin</td>
+        <td>TECH</td>
+        <td>2008</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Spring in Action</td>
+        <td>Craig Walls</td>
+        <td>TECH</td>
+        <td>2022</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Dune</td>
+        <td>Frank Herbert</td>
+        <td>FANTASY</td>
+        <td>1965</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Sapiens</td>
+        <td>Yuval Harari</td>
+        <td>HISTORY</td>
+        <td>2011</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Admin book</td>
+        <td>Unknown</td>
+        <td>TECH</td>
+        <td>2024</td>
+        <td>yes</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Genuine</td>
+        <td>Unknown</td>
+        <td>NOVEL</td>
+        <td>2020</td>
+        <td>yes</td>
+    </tr>
+</table>
+
+
+
+</body>
+</html>

@@ -1,3 +1,3 @@
 INFO [main] o.s.boot.tomcat.TomcatWebServer : Tomcat initialized with port 9090 (http)
 INFO [main] o.s.boot.tomcat.TomcatWebServer : Tomcat started on port 9090 (http) with context path '/'
-{"message":"Hello, 9090!","owner":"Myrzabasov Yerasyl, IS-2501","timestamp":"2026-12-02T13:38:16.754825544"}
+{"message":"Hello, 9090!","owner":"Myrzabasov Yerasyl, IS-2501","timestamp":"2026-12-02T13:46:33.853456376"}
