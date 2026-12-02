@@ -30,6 +30,14 @@ jobs:
           chmod +x mvnw
           ./mvnw -B -ntp verify
 
+      - name: JDK 21 for transactions-lab (Spring Boot 3.5)
+        if: hashFiles('transactions-lab/pom.xml') != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
       - name: Build transactions-lab
         if: hashFiles('transactions-lab/pom.xml') != ''
         working-directory: transactions-lab
