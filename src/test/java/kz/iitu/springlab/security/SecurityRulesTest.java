@@ -60,7 +60,7 @@ class SecurityRulesTest {
         mvc.perform(get("/")).andExpect(status().isOk());
         // a browser (Accept: text/html) is sent to the login page rather than given 403
         mvc.perform(get("/books").accept(MediaType.TEXT_HTML)).andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrlPattern("**/login"));
+                .andExpect(redirectedUrl("/login"));
         mvc.perform(get("/admin").accept(MediaType.TEXT_HTML)).andExpect(status().is3xxRedirection());
         mvc.perform(get("/nowhere").accept(MediaType.TEXT_HTML)).andExpect(status().is3xxRedirection());
     }
