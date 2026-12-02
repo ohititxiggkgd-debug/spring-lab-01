@@ -20,7 +20,15 @@ The course is one end-to-end project; every laboratory work lives in its own bra
 | `lab13` | Caching, `@Async`, `@Scheduled`, virtual threads vs WebFlux | 8 — `ReviewService.forBook` · Redis |
 | `lab-transactions` | Spring transactions and schema versioning (separate project in `transactions-lab/`) | — |
 
-Each branch has a report draft in `docs/`.
+Each branch has a report draft in `docs/` (the transactions lab: `transactions-lab/REPORT.md`).
+
+Pull requests (each lab is opened against the previous lab, so the diff shows only that lab):
+[lab01 #1](../../pull/1) · [lab02 #2](../../pull/2) · [lab03 #3](../../pull/3) · [lab04 #4](../../pull/4) ·
+[lab05 #5](../../pull/5) · [lab10 #6](../../pull/6) · [lab12 #7](../../pull/7) · [lab13 #8](../../pull/8) ·
+[transactions #9](../../pull/9)
+
+Local infrastructure for labs 10–13: `docker compose up -d` (PostgreSQL 17 + Redis 7).
+Demo users (lab 10): `user / user123`, `admin / admin123` — teaching passwords only.
 
 ## Build and run
 
