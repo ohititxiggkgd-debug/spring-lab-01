@@ -36,6 +36,7 @@ class ReviewCacheAsyncTest {
     @Autowired CacheManager cacheManager;
     @Autowired JdbcTemplate jdbc;
     @Autowired MockMvc mvc;
+    @Autowired org.springframework.data.redis.core.StringRedisTemplate redis;
 
     long bookId;
     Cache cache;
@@ -57,6 +58,8 @@ class ReviewCacheAsyncTest {
         assertThat(cache.get(bookId)).isNull();
 
         List<ReviewDto> first = reviews.forBook(bookId);        // miss: SQL, then stored in Redis
+        assertThat(redis.keys("reviews::*")).as("keys in Redis; proxy %s; cache %s", reviews.getClass(), cache.getClass())
+                .contains("reviews::" + bookId);
         assertThat(cache.get(bookId)).isNotNull();
         List<ReviewDto> second = reviews.forBook(bookId);       // hit: no SQL
         assertThat(second).isEqualTo(first);
