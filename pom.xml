@@ -38,6 +38,12 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
+        <!-- lab 04: Spring AOP + AspectJ annotations.
+             In Spring Boot 4 the former spring-boot-starter-aop is called spring-boot-starter-aspectj -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
+        </dependency>
         <!-- lab 03: generates metadata for IDE auto-completion of app.* keys -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
