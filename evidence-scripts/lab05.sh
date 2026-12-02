@@ -1,6 +1,6 @@
 #!/bin/bash
 source evidence-scripts/common.sh
-D=$OUT/lab05; mkdir -p $D; W=w/lab05
+D=$OUT/lab05; rm -rf $D; mkdir -p $D; W=w/lab05
 build $W
 JAR=$W/target/spring-lab-01-0.0.1-SNAPSHOT.jar
 start $JAR $D/run.log
@@ -32,6 +32,6 @@ cmd $D/static.txt "curl -s -i $B/css/app.css | head -5"
 shot $D/books.png $B/books 1100 700
 shot $D/books-filter.png "$B/books?author=Bloch" 1100 500
 shot $D/index.png $B/ 900 300
-shot $D/api-books.png $B/api/books 1200 300
+jshot $D/api-books.png $B/api/books 280
 stop
 (cd $W && git log --oneline origin/lab04..origin/lab05) > $D/gitlog.txt

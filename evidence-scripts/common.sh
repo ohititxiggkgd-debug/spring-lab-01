@@ -32,6 +32,21 @@ shot() {
     --window-size=${3:-1100},${4:-650} --screenshot="$1" "$2" >/dev/null 2>&1
 }
 
+# jshot <png> <url> [height] — a JSON response in Chrome's viewer: narrow and 2x, so the wrapped text is legible
+jshot() {
+  google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+    --window-size=640,${3:-200} --screenshot="$1" "$2" >/dev/null 2>&1
+}
+
+# hshot <png> <html-file> [w] [h] — render a page body saved with curl (keeps the user's session), styles from the app
+hshot() {
+  sed -i 's#<head>#<head><base href="http://localhost:8080/">#' "$2"
+  shot "$1" "file://$2" ${3:-1000} ${4:-500}
+}
+
+# token — the CSRF token from an HTML page on stdin (attribute order differs between pages)
+token() { grep -o '<input[^>]*name="_csrf"[^>]*>' | head -1 | grep -o 'value="[^"]*"' | sed 's/value="//;s/"//'; }
+
 # mark <log> — remember the current length of the log; since <log> — print what was added after the mark
 mark() { MARK=$(wc -l < "$1"); }
 since() { sleep 0.7; tail -n +$((MARK + 1)) "$1"; }

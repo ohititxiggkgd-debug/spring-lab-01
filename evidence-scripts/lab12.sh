@@ -1,6 +1,6 @@
 #!/bin/bash
 source evidence-scripts/common.sh
-D=$OUT/lab12; mkdir -p $D; W=w/lab12
+D=$OUT/lab12; rm -rf $D; mkdir -p $D; W=w/lab12
 # before the extra test: the yellow line
 (cd $W && git checkout -q 7055b3c && chmod +x mvnw && ./mvnw -B -ntp clean verify > $D/verify-before.log 2>&1)
 P=$W/target/site/jacoco/kz.iitu.springlab.catalog

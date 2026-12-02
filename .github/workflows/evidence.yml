@@ -40,7 +40,6 @@ jobs:
       - name: Worktrees for every lab branch
         run: |
           for b in lab01 lab02 lab03 lab04 lab05 lab10 lab12 lab13; do git worktree add -f w/$b origin/$b; done
-          rm -rf evidence
       - name: lab01
         run: bash evidence-scripts/lab01.sh
       - name: lab02
@@ -55,8 +54,6 @@ jobs:
         run: bash evidence-scripts/lab10.sh
       - name: lab13
         run: bash evidence-scripts/lab13.sh
-      - name: lab12
-        run: bash evidence-scripts/lab12.sh
       - name: Commit the evidence
         if: always()
         run: |

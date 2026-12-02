@@ -1,6 +1,6 @@
 #!/bin/bash
 source evidence-scripts/common.sh
-D=$OUT/lab10; mkdir -p $D; W=w/lab10; B=http://localhost:8080
+D=$OUT/lab10; rm -rf $D; mkdir -p $D; W=w/lab10; B=http://localhost:8080
 export PGPASSWORD=springlab
 PSQL="psql -h localhost -U springlab -d springlab"
 # --- task 1.2: only the starter added to the lab 5 project, nothing configured ---
@@ -9,7 +9,8 @@ sed -i 's#<artifactId>spring-boot-starter-thymeleaf</artifactId>#<artifactId>spr
 build /tmp/lab05sec
 start /tmp/lab05sec/target/spring-lab-01-0.0.1-SNAPSHOT.jar $D/defaults.log
 F=$D/defaults.txt
-cmd $F "curl -s -i $B/books | head -4"
+cmd $F "curl -s -i -H 'Accept: text/html' $B/books | grep -E '^(HTTP|Location)'   # a browser"
+cmd $F "curl -s -i $B/books | grep -E '^(HTTP|WWW-Authenticate)'   # a client without Accept: text/html"
 cmd $F "curl -s -i $B/api/books | head -6"
 echo "--- log:" >> $F; grep -E -A1 "Using generated security password" $D/defaults.log | short >> $F
 shot $D/default-login.png $B/books 900 520
@@ -19,7 +20,6 @@ build $W
 JAR=$W/target/spring-lab-01-0.0.1-SNAPSHOT.jar
 start $JAR $D/run.log
 grep -E "Migrating schema|Successfully applied" $D/run.log | short > $D/flyway.txt
-token() { grep -o 'name="_csrf" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//'; }
 login() { # login <user> <pass> <jar> [extra]
   rm -f $3; t=$(curl -s -c $3 -b $3 $B/login | token)
   curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' -c $3 -b $3 -X POST $B/login \
@@ -76,7 +76,10 @@ RM=$(grep remember-me /tmp/r | awk '{print $7}')
 cmd $F "curl -s -o /dev/null -w '%{http_code}\n' -H 'Cookie: remember-me=$RM' $B/books   # no JSESSIONID, only the remember-me cookie"
 curl -s $B/login > $D/login.html
 shot $D/login.png $B/books 900 560
-shot $D/admin-basic.png "http://admin:admin123@localhost:8080/admin" 1000 420
-shot $D/forbidden-basic.png "http://user:user123@localhost:8080/admin" 1000 300
+# pages rendered from the bodies the server returned to each session (curl keeps the session cookie)
+curl -s -b /tmp/a $B/admin > /tmp/admin.html;           hshot $D/admin.png /tmp/admin.html 1000 420
+curl -s -b /tmp/u $B/books > /tmp/books-user.html;      hshot $D/books-user.png /tmp/books-user.html 1100 560
+curl -s -b /tmp/a $B/books > /tmp/books-admin.html;     hshot $D/books-admin.png /tmp/books-admin.html 1100 760
+cmd $D/user-admin-403.txt "curl -s -i -b /tmp/u $B/admin | head -1"
 stop
 (cd $W && git log --oneline origin/lab05..origin/lab10) > $D/gitlog.txt

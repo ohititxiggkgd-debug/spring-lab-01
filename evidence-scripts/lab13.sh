@@ -1,6 +1,6 @@
 #!/bin/bash
 source evidence-scripts/common.sh
-D=$OUT/lab13; mkdir -p $D; W=w/lab13; B=http://localhost:8080
+D=$OUT/lab13; rm -rf $D; mkdir -p $D; W=w/lab13; B=http://localhost:8080
 build $W
 JAR=$W/target/spring-lab-01-0.0.1-SNAPSHOT.jar
 L=$D/run.log
@@ -17,7 +17,6 @@ cmd $F "$REDIS KEYS 'reviews*'"
 cmd $F "$REDIS TTL reviews::$BOOK"
 cmd $F "curl -s -u admin:admin123 $B/actuator/caches"
 # a write (needs a session + CSRF token)
-token() { grep -o 'name="_csrf" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//'; }
 rm -f /tmp/s; t=$(curl -s -c /tmp/s -b /tmp/s $B/login | token)
 curl -s -o /dev/null -c /tmp/s -b /tmp/s -X POST $B/login -d "username=user&password=user123&_csrf=$t"
 XT=$(curl -s -b /tmp/s $B/books | token)

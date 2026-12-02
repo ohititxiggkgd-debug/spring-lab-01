@@ -1,6 +1,6 @@
 #!/bin/bash
 source evidence-scripts/common.sh
-D=$OUT/lab01; mkdir -p $D; W=w/lab01
+D=$OUT/lab01; rm -rf $D; mkdir -p $D; W=w/lab01
 F=$D/env.txt
 cmd $F "java -version 2>&1"
 cmd $F "javac -version 2>&1"
@@ -21,9 +21,9 @@ cmd $F "curl -s 'http://localhost:8080/api/case?text=hello%20world'"
 cmd $F "curl -s 'http://localhost:8080/api/case?text=sPrInG%20bOoT'"
 cmd $F "curl -s 'http://localhost:8080/api/case?text=iitu'"
 cmd $F "curl -i -s 'http://localhost:8080/api/case'"
-shot $D/hello.png 'http://localhost:8080/api/hello?name=IITU' 1000 260
-shot $D/info.png 'http://localhost:8080/api/info' 1000 260
-shot $D/case.png 'http://localhost:8080/api/case?text=sPrInG%20bOoT' 1000 260
+jshot $D/hello.png 'http://localhost:8080/api/hello?name=IITU'
+jshot $D/info.png 'http://localhost:8080/api/info'
+jshot $D/case.png 'http://localhost:8080/api/case?text=sPrInG%20bOoT'
 shot $D/root404.png 'http://localhost:8080/' 1000 360
 stop
 start $JAR $D/startup-9090.log --server.port=9090

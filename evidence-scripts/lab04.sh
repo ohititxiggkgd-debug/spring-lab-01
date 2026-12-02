@@ -1,6 +1,6 @@
 #!/bin/bash
 source evidence-scripts/common.sh
-D=$OUT/lab04; mkdir -p $D; W=w/lab04
+D=$OUT/lab04; rm -rf $D; mkdir -p $D; W=w/lab04
 build $W
 JAR=$W/target/spring-lab-01-0.0.1-SNAPSHOT.jar
 L=$D/run.log
@@ -13,7 +13,7 @@ F=$D/delete5.txt;  mark $L; cmd $F "curl -s -X DELETE 'http://localhost:8080/api
 F=$D/remove-twice.txt; mark $L; cmd $F "curl -s 'http://localhost:8080/api/lab4/remove-twice/5'"; since $L | asp >> $F
 F=$D/remove-twice-fixed.txt; mark $L; cmd $F "curl -s 'http://localhost:8080/api/lab4/remove-twice-fixed/5'"; since $L | asp >> $F
 cmd $D/proxy.txt "curl -s 'http://localhost:8080/api/lab4/proxy'"
-shot $D/proxy.png http://localhost:8080/api/lab4/proxy 1100 220
+jshot $D/proxy.png http://localhost:8080/api/lab4/proxy
 # variant 7: six calls within a minute (one was already made above)
 F=$D/ratelimit.txt; mark $L
 for i in 1 2 3 4 5; do echo "GET /api/lab4/item/$i -> $(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/lab4/item/$i)" >> $F; done
