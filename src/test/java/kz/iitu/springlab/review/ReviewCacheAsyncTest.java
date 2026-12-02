@@ -16,10 +16,12 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -65,12 +67,21 @@ class ReviewCacheAsyncTest {
         assertThat(second).isEqualTo(first);
 
         ReviewDto added = reviews.add(bookId, "tester", new ReviewRequest(3, "evicts the entry"));
-        assertThat(cache.get(bookId)).isNull();                 // the write path evicted the entry
+        assertEvicted();                                         // the write path evicted the entry
 
         assertThat(reviews.forBook(bookId)).extracting(ReviewDto::id).contains(added.id());
 
         reviews.delete(added.id());
-        assertThat(cache.get(bookId)).isNull();                 // so did the delete
+        assertEvicted();                                         // so did the delete
+    }
+
+    /**
+     * Cache.evict() may be performed asynchronously ("subsequent lookups possibly still seeing the entry",
+     * see its Javadoc) — with Redis the DEL can land a moment after the method returned, so the test waits
+     * for it (at most two seconds) instead of asserting on the very next instant.
+     */
+    private void assertEvicted() {
+        await().atMost(Duration.ofSeconds(2)).untilAsserted(() -> assertThat(cache.get(bookId)).isNull());
     }
 
     @Test
