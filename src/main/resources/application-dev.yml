@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+app:
+  mail:
+    enabled: false   # no mail is sent in development
+    retry-count: 1
+  export:
+    formats: [csv]   # only the cheap format while developing
+    max-rows: 100
+
+logging:
+  level:
+    kz.iitu: DEBUG

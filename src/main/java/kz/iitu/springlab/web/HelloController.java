@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/api")
 public class HelloController {
 
-    @Value("${app.owner:unknown}")
+    @Value("${app.owner:unknown}, ${app.group:}")
     private String owner;
 
     @GetMapping("/hello")
