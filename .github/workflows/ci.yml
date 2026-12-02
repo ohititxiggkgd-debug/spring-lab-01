@@ -8,6 +8,21 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    # since labs 6-9 the application needs PostgreSQL (the same credentials as compose.yaml)
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: springlab
+          POSTGRES_USER: springlab
+          POSTGRES_PASSWORD: springlab
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U springlab"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
 

@@ -1,0 +1,15 @@
+# Local infrastructure:  docker compose up -d
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: springlab
+      POSTGRES_USER: springlab
+      POSTGRES_PASSWORD: springlab   # local teaching password only
+    ports:
+      - "5432:5432"
+    volumes:
+      - springlab-data:/var/lib/postgresql/data
+
+volumes:
+  springlab-data:

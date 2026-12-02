@@ -1,44 +1,22 @@
 package kz.iitu.springlab.catalog;
 
-import org.springframework.stereotype.Repository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
-@Repository
-public class BookRepository {
+public interface BookRepository extends JpaRepository<Book, Long> {
 
-    private final Map<Long, Book> storage = new ConcurrentHashMap<>();
-    private final AtomicLong sequence = new AtomicLong();
+    List<Book> findByAuthorContainingIgnoreCaseOrderById(String author);
 
-    public BookRepository() {   // three records to start with
-        save(new Book(null, "Effective Java", "Joshua Bloch", 2018));
-        save(new Book(null, "Clean Code", "Robert Martin", 2008));
-        save(new Book(null, "Spring in Action", "Craig Walls", 2022));
-    }
+    List<Book> findByAuthorIgnoreCaseAndAvailableTrue(String author);
 
-    public List<Book> findAll() {
-        return storage.values().stream()
-                .sorted(Comparator.comparing(Book::id))
-                .toList();
-    }
+    List<Book> findAllByOrderById();
 
-    public Optional<Book> findById(long id) {
-        return Optional.ofNullable(storage.get(id));
-    }
+    /** Catalogue search by a title fragment. */
+    Page<Book> findByTitleContainingIgnoreCaseAndAvailableTrue(String fragment, Pageable pageable);
 
-    public Book save(Book book) {
-        long id = book.id() != null ? book.id() : sequence.incrementAndGet();
-        Book stored = new Book(id, book.title(), book.author(), book.year());
-        storage.put(id, stored);
-        return stored;
-    }
-
-    public boolean deleteById(long id) {
-        return storage.remove(id) != null;
-    }
+    /** Catalogue search by a title fragment within one genre. */
+    Page<Book> findByTitleContainingIgnoreCaseAndGenreAndAvailableTrue(String fragment, Genre genre, Pageable pageable);
 }

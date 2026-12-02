@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title th:text="${title}">Catalogue</title>
@@ -7,6 +7,18 @@
 </head>
 <body>
 <h1 th:text="${title}">Catalogue</h1>
+
+<!-- the view knows who is looking at it; hiding links is a courtesy, the server rules are the control -->
+<div class="whoami">
+    <span sec:authorize="isAnonymous()">anonymous</span>
+    <span sec:authorize="isAuthenticated()">
+        <b sec:authentication="name">user</b> <span sec:authentication="principal.authorities">[ROLE_USER]</span>
+    </span>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}">Administration</a>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit">Log out</button>
+    </form>
+</div>
 
 <p th:if="${message}" class="flash" th:text="${message}"></p>
 
@@ -17,19 +29,24 @@
 </form>
 
 <table>
-    <tr><th>#</th><th>Title</th><th>Author</th><th>Year</th></tr>
+    <tr><th>#</th><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Available</th></tr>
     <tr th:each="book : ${books}">
         <td th:text="${book.id}">1</td>
         <td th:text="${book.title}">Title</td>
         <td th:text="${book.author}">Author</td>
+        <td th:text="${book.genre}">TECH</td>
         <td th:text="${book.year}">2020</td>
+        <td th:text="${book.available} ? 'yes' : 'no'">yes</td>
     </tr>
 </table>
 
-<h2>Add a book</h2>
-<form class="create" method="post" th:action="@{/books}">
+<h2 sec:authorize="hasRole('ADMIN')">Add a book</h2>
+<form sec:authorize="hasRole('ADMIN')" class="create" method="post" th:action="@{/books}">
     <input type="text" name="title" placeholder="Title" required>
     <input type="text" name="author" placeholder="Author" required>
+    <select name="genre">
+        <option th:each="g : ${genres}" th:value="${g}" th:text="${g}">TECH</option>
+    </select>
     <input type="number" name="year" placeholder="Year" min="1450" max="2100" required>
     <button type="submit">Add</button>
 </form>
