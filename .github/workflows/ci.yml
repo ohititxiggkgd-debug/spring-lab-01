@@ -38,6 +38,12 @@ jobs:
           chmod +x mvnw
           ./mvnw -B -ntp verify
 
+      - name: Coverage summary (JaCoCo CSV)
+        if: always() && hashFiles('target/site/jacoco/jacoco.csv') != ''
+        run: |
+          echo "GROUP,PACKAGE,CLASS,INSTR_MISSED,INSTR_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED"
+          grep -E "catalog|review|security|web" target/site/jacoco/jacoco.csv | cut -d, -f1-9
+
       - name: Build reactive-demo (lab 13)
         if: hashFiles('reactive-demo/pom.xml') != ''
         working-directory: reactive-demo
