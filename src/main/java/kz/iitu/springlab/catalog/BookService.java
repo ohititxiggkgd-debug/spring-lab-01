@@ -1,12 +1,12 @@
 package kz.iitu.springlab.catalog;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Locale;
-import java.util.Optional;
 
 @Service
+@Transactional(readOnly = true)
 public class BookService {
 
     private final BookRepository repository;
@@ -16,35 +16,50 @@ public class BookService {
     }
 
     /** Every book when {@code author} is null or blank, otherwise those whose author contains it. */
-    public List<Book> findAll(String author) {
-        if (author == null || author.isBlank()) {
-            return repository.findAll();
-        }
-        String needle = author.toLowerCase(Locale.ROOT);
-        return repository.findAll().stream()
-                .filter(b -> b.author() != null && b.author().toLowerCase(Locale.ROOT).contains(needle))
-                .toList();
+    public List<BookDto> findAll(String author) {
+        List<Book> books = (author == null || author.isBlank())
+                ? repository.findAllByOrderById()
+                : repository.findByAuthorContainingIgnoreCaseOrderById(author.trim());
+        return books.stream().map(BookDto::from).toList();
     }
 
-    public Optional<Book> findById(long id) {
-        return repository.findById(id);
-    }
-
-    public Book create(Book book) {
-        return repository.save(new Book(null, book.title(), book.author(), book.year()));
-    }
-
-    /** Variant 7: creates every book of the list and returns them with their identifiers. */
-    public List<Book> createAll(List<Book> books) {
-        return books.stream().map(this::create).toList();
-    }
-
-    public Optional<Book> replace(long id, Book book) {
+    public BookDto byId(long id) {
         return repository.findById(id)
-                .map(existing -> repository.save(new Book(id, book.title(), book.author(), book.year())));
+                .map(BookDto::from)
+                .orElseThrow(() -> new BookNotFoundException(id));
     }
 
-    public boolean delete(long id) {
-        return repository.deleteById(id);
+    @Transactional
+    public BookDto create(BookRequest request) {
+        Book saved = repository.save(new Book(request.title(), request.author(), request.genre(), request.year()));
+        return BookDto.from(saved);
+    }
+
+    /** Lab 5, variant 7: creates every book of the list in one transaction. */
+    @Transactional
+    public List<BookDto> createAll(List<BookRequest> requests) {
+        return requests.stream().map(this::create).toList();
+    }
+
+    @Transactional
+    public BookDto replace(long id, BookRequest request) {
+        Book book = repository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
+        book.replaceWith(request.title(), request.author(), request.genre(), request.year());
+        return BookDto.from(book);
+    }
+
+    @Transactional
+    public BookDto archive(long id) {
+        Book book = repository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
+        book.archive();
+        return BookDto.from(repository.save(book));
+    }
+
+    @Transactional
+    public void delete(long id) {
+        if (!repository.existsById(id)) {
+            throw new BookNotFoundException(id);
+        }
+        repository.deleteById(id);
     }
 }

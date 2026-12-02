@@ -2,6 +2,20 @@
 spring:
   application:
     name: spring-lab
+  # labs 06-09: PostgreSQL; start it with `docker compose up -d`
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/springlab}
+    username: ${DB_USER:springlab}
+    password: ${DB_PASSWORD:springlab}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate      # the schema is owned by Flyway, Hibernate only checks it
+  flyway:
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
 
 server:
   port: 8080

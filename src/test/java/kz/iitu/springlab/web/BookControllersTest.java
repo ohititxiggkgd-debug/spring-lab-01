@@ -1,11 +1,9 @@
 package kz.iitu.springlab.web;
 
-import kz.iitu.springlab.catalog.BookRepository;
-import kz.iitu.springlab.catalog.BookService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.context.annotation.Import;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -13,8 +11,9 @@ import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest({BookRestController.class, BookPageController.class})
-@Import({BookService.class, BookRepository.class})
+/** Since labs 6-9 the books live in PostgreSQL, so this is a full-context test against the database. */
+@SpringBootTest
+@AutoConfigureMockMvc
 class BookControllersTest {
 
     @Autowired
@@ -31,7 +30,9 @@ class BookControllersTest {
     @Test
     void existingIs200AndMissingIs404() throws Exception {
         mvc.perform(get("/api/books/1")).andExpect(status().isOk());
-        mvc.perform(get("/api/books/999")).andExpect(status().isNotFound());
+        mvc.perform(get("/api/books/999999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Book 999999 was not found"));
     }
 
     @Test
@@ -54,7 +55,7 @@ class BookControllersTest {
 
     @Test
     void putReplacesOr404() throws Exception {
-        mvc.perform(put("/api/books/999").contentType(MediaType.APPLICATION_JSON)
+        mvc.perform(put("/api/books/999999").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"title\":\"X\",\"author\":\"Y\",\"year\":2001}"))
                 .andExpect(status().isNotFound());
     }

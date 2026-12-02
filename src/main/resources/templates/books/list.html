@@ -17,12 +17,14 @@
 </form>
 
 <table>
-    <tr><th>#</th><th>Title</th><th>Author</th><th>Year</th></tr>
+    <tr><th>#</th><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Available</th></tr>
     <tr th:each="book : ${books}">
         <td th:text="${book.id}">1</td>
         <td th:text="${book.title}">Title</td>
         <td th:text="${book.author}">Author</td>
+        <td th:text="${book.genre}">TECH</td>
         <td th:text="${book.year}">2020</td>
+        <td th:text="${book.available} ? 'yes' : 'no'">yes</td>
     </tr>
 </table>
 
@@ -30,6 +32,9 @@
 <form class="create" method="post" th:action="@{/books}">
     <input type="text" name="title" placeholder="Title" required>
     <input type="text" name="author" placeholder="Author" required>
+    <select name="genre">
+        <option th:each="g : ${genres}" th:value="${g}" th:text="${g}">TECH</option>
+    </select>
     <input type="number" name="year" placeholder="Year" min="1450" max="2100" required>
     <button type="submit">Add</button>
 </form>
