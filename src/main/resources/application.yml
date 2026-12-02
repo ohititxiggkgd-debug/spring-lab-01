@@ -16,6 +16,26 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  # lab 13, variant 8: the review cache lives in Redis (docker compose up -d starts it)
+  cache:
+    type: redis
+    cache-names: reviews
+    redis:
+      time-to-live: 10m
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+  # lab 13: a sized, named executor for @Async and a named scheduler thread
+  task:
+    execution:
+      thread-name-prefix: async-
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 50
+    scheduling:
+      thread-name-prefix: sched-
 
 server:
   port: 8080
@@ -33,6 +53,12 @@ app:
   export:
     formats: [csv, xlsx, pdf]
     max-rows: 50000
+  # lab 13, variant 8: reviews older than this are removed by the scheduled cleanup
+  reviews:
+    retention: 730d
+  # lab 13, variant 8: delay of the /api/slow endpoint
+  slow:
+    delay: 500ms
 
 logging:
   level:
@@ -42,7 +68,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,env,configprops,conditions
+        include: health,env,configprops,conditions,caches
   endpoint:
     env:
       show-values: always        # teaching project: show values in /actuator/env

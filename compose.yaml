@@ -11,5 +11,11 @@ services:
     volumes:
       - springlab-data:/var/lib/postgresql/data
 
+  # lab 13, variant 8: the review cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
 volumes:
   springlab-data:
