@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.context.properties.bind.validation.BindValidationException;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
@@ -49,13 +50,14 @@ class AppPropertiesTest {
     @Test
     void invalidRetryCountStopsTheStartUp() {
         assertThatThrownBy(() -> start("--app.mail.retry-count=99"))
-                .hasStackTraceContaining("app.mail.retry-count");
+                .hasRootCauseInstanceOf(BindValidationException.class)
+                .hasStackTraceContaining("AppProperties");
     }
 
     @Test
     void emptyExportFormatsStopTheStartUp() {   // variant 8: @NotEmpty
         assertThatThrownBy(() -> start("--app.export.formats=", "--app.export.max-rows=0"))
-                .hasStackTraceContaining("app.export");
+                .hasRootCauseInstanceOf(BindValidationException.class);
     }
 
     private static void start(String... args) {
