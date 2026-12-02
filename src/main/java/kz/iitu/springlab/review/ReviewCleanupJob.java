@@ -10,7 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Lab 13, variant 8 — the @Scheduled job «stale review cleanup», fixedDelay 2 min.
@@ -30,7 +29,8 @@ public class ReviewCleanupJob {
         this.retention = retention;
     }
 
-    @Scheduled(fixedDelay = 2, initialDelay = 1, timeUnit = TimeUnit.MINUTES)
+    @Scheduled(fixedDelayString = "${app.reviews.cleanup.fixed-delay:PT2M}",
+               initialDelayString = "${app.reviews.cleanup.initial-delay:PT1M}")
     @Transactional
     @CacheEvict(cacheNames = "reviews", allEntries = true)
     public int removeStaleReviews() {
