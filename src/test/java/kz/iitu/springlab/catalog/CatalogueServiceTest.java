@@ -77,6 +77,18 @@ class CatalogueServiceTest {
         assertThat(found).isNotNull().isEmpty();   // variant 8: the empty-collection assertion
     }
 
+    /**
+     * Added after reading the JaCoCo report: the line {@code query == null ? "" : query.trim()} was yellow —
+     * only the non-null side had ever run. A null query must mean «every available book».
+     */
+    @Test
+    void nullQueryIsTreatedAsAnEmptyFragment() {
+        given(repository.findByTitleContainingIgnoreCaseAndAvailableTrue(eq(""), any(Pageable.class)))
+                .willReturn(page(new Book("Sapiens", "Yuval Harari", Genre.HISTORY, 2011)));
+
+        assertThat(service.search(null, null, 0, 10)).extracting(BookDto::title).containsExactly("Sapiens");
+    }
+
     private static Page<Book> page(Book... books) {
         return new PageImpl<>(List.of(books));
     }
