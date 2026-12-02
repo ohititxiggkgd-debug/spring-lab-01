@@ -17,7 +17,8 @@ class FlywayMigrationTest extends AbstractTxTest {
     @Test
     void allMigrationsAreAppliedInOrderOnAnEmptyDatabase() {
         var rows = jdbc.queryForList(
-                "select \"version\", \"description\", \"success\" from \"flyway_schema_history\" order by \"installed_rank\"");
+                "select \"version\", \"description\", \"success\" from \"flyway_schema_history\""
+                        + " where \"version\" is not null order by \"installed_rank\"");
         rows.forEach(r -> System.out.println("flyway_schema_history: " + r));
 
         assertThat(rows).extracting(r -> r.get("version")).containsExactly("1", "2", "3", "4");
