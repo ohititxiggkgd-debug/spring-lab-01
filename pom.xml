@@ -28,6 +28,11 @@
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
+        <!-- lab 05: server-side templates for the /books page -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
         <!-- lab 03: Bean Validation for @Validated configuration -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

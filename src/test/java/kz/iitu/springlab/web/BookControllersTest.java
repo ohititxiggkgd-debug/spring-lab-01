@@ -1,0 +1,104 @@
+package kz.iitu.springlab.web;
+
+import kz.iitu.springlab.catalog.BookRepository;
+import kz.iitu.springlab.catalog.BookService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.hamcrest.Matchers.startsWith;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@WebMvcTest({BookRestController.class, BookPageController.class})
+@Import({BookService.class, BookRepository.class})
+class BookControllersTest {
+
+    @Autowired
+    MockMvc mvc;
+
+    @Test
+    void listFiltersByAuthorAndLimits() throws Exception {
+        mvc.perform(get("/api/books").param("author", "Bloch").param("limit", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].author").value("Joshua Bloch"));
+    }
+
+    @Test
+    void existingIs200AndMissingIs404() throws Exception {
+        mvc.perform(get("/api/books/1")).andExpect(status().isOk());
+        mvc.perform(get("/api/books/999")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void createReturns201WithLocation() throws Exception {
+        mvc.perform(post("/api/books").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Pro Spring 6\",\"author\":\"Cosmina\",\"year\":2023}"))
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Location", startsWith("/api/books/")))
+                .andExpect(jsonPath("$.id").isNumber());
+    }
+
+    @Test
+    void secondDeleteIs404() throws Exception {
+        String location = mvc.perform(post("/api/books").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"Temp\",\"author\":\"Nobody\",\"year\":2000}"))
+                .andReturn().getResponse().getHeader("Location");
+        mvc.perform(delete(location)).andExpect(status().isNoContent());
+        mvc.perform(delete(location)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void putReplacesOr404() throws Exception {
+        mvc.perform(put("/api/books/999").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\":\"X\",\"author\":\"Y\",\"year\":2001}"))
+                .andExpect(status().isNotFound());
+    }
+
+    // Individual assignment, variant 7
+    @Test
+    void bulkCreatesEveryRecordAndReturns201() throws Exception {
+        mvc.perform(post("/api/books/bulk").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                [{"title":"Refactoring","author":"Martin Fowler","year":2018},
+                                 {"title":"Domain-Driven Design","author":"Eric Evans","year":2003}]
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").isNumber())
+                .andExpect(jsonPath("$[1].title").value("Domain-Driven Design"));
+    }
+
+    // Task 4.3 — the five error responses
+    @Test
+    void errorStatuses() throws Exception {
+        mvc.perform(get("/api/books/abc")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/nothing")).andExpect(status().isNotFound());
+        mvc.perform(delete("/api/books")).andExpect(status().isMethodNotAllowed());
+        mvc.perform(post("/api/books").contentType(MediaType.TEXT_PLAIN).content("hello"))
+                .andExpect(status().isUnsupportedMediaType());
+        mvc.perform(get("/api/books").accept(MediaType.APPLICATION_XML))
+                .andExpect(status().isNotAcceptable());
+    }
+
+    @Test
+    void pageRendersTheModel() throws Exception {
+        mvc.perform(get("/books").param("author", "Bloch"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("books/list"))
+                .andExpect(model().attributeExists("books"));
+    }
+
+    @Test
+    void postRedirectGetWithFlash() throws Exception {
+        mvc.perform(post("/books").param("title", "Java Precisely")
+                        .param("author", "Sestoft").param("year", "2016"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/books"))
+                .andExpect(flash().attribute("message", "Book «Java Precisely» has been added"));
+    }
+}

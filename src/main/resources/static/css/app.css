@@ -1,0 +1,28 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 2rem auto;
+    max-width: 860px;
+    color: #1f2933;
+    background: #f7f9fb;
+}
+h1 { color: #0b4f8a; }
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fff;
+}
+th, td {
+    border: 1px solid #c8d3de;
+    padding: .5rem .75rem;
+    text-align: left;
+}
+th { background: #e3ecf5; }
+tr:nth-child(even) td { background: #f3f7fa; }
+.flash {
+    padding: .6rem 1rem;
+    border-left: 4px solid #2e8540;
+    background: #e7f4ea;
+}
+form { margin: 1rem 0; display: flex; gap: .5rem; flex-wrap: wrap; }
+input, button { padding: .4rem .6rem; }
+button { background: #0b4f8a; color: #fff; border: 0; cursor: pointer; }
