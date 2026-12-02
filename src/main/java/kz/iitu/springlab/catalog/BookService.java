@@ -1,5 +1,6 @@
 package kz.iitu.springlab.catalog;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,6 +56,8 @@ public class BookService {
         return BookDto.from(repository.save(book));
     }
 
+    /** Lab 10: the rule travels with the method — another controller cannot bypass it. */
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public void delete(long id) {
         if (!repository.existsById(id)) {
