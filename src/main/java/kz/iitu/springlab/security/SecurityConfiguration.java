@@ -1,5 +1,6 @@
 package kz.iitu.springlab.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -26,7 +27,12 @@ public class SecurityConfiguration {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http,
                                     PersistentTokenRepository tokenRepository,
-                                    UserDetailsService userDetailsService) throws Exception {
+                                    UserDetailsService userDetailsService,
+                                    @Value("${app.security.permit-slow:false}") boolean permitSlow) throws Exception {
+        if (permitSlow) {
+            // lab 13: the load-test endpoint is opened ONLY by the perf profile; false everywhere else
+            http.authorizeHttpRequests(auth -> auth.requestMatchers("/api/slow").permitAll());
+        }
         http
             .authorizeHttpRequests(auth -> auth
                 // anonymous

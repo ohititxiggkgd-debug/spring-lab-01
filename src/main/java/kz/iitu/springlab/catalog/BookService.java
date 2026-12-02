@@ -1,5 +1,6 @@
 package kz.iitu.springlab.catalog;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,6 +59,7 @@ public class BookService {
 
     /** Lab 10: the rule travels with the method — another controller cannot bypass it. */
     @PreAuthorize("hasRole('ADMIN')")
+    @CacheEvict(cacheNames = "reviews", key = "#id")   // lab 13: the reviews of the book go with it
     @Transactional
     public void delete(long id) {
         if (!repository.existsById(id)) {

@@ -1,0 +1,68 @@
+# Lab 13: the measurements of tasks 4 and 5, run on a GitHub-hosted runner (4 vCPU, Linux).
+name: lab13-loadtest
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab13]
+    paths: ['src/**', 'reactive-demo/src/**', 'scripts/loadtest.sh', '.github/workflows/loadtest.yml']
+
+jobs:
+  loadtest:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: springlab
+          POSTGRES_USER: springlab
+          POSTGRES_PASSWORD: springlab
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U springlab" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Install hey and build both applications
+        run: |
+          go install github.com/rakyll/hey@latest
+          echo "$HOME/go/bin" >> $GITHUB_PATH
+          chmod +x mvnw reactive-demo/mvnw scripts/loadtest.sh
+          ./mvnw -B -ntp -q package -DskipTests
+          (cd reactive-demo && ./mvnw -B -ntp -q package -DskipTests)
+          nproc
+
+      - name: "MVC, platform threads (pool 20)"
+        run: |
+          java -jar target/spring-lab-01-0.0.1-SNAPSHOT.jar --spring.profiles.active=perf > app.log 2>&1 &
+          echo $! > app.pid
+          for i in $(seq 1 60); do curl -sf localhost:8080/actuator/health >/dev/null && break; sleep 1; done
+          scripts/loadtest.sh http://localhost:8080/api/slow 2000
+          kill $(cat app.pid); sleep 3
+
+      - name: "MVC, virtual threads"
+        run: |
+          java -jar target/spring-lab-01-0.0.1-SNAPSHOT.jar --spring.profiles.active=perf --spring.threads.virtual.enabled=true > app-vt.log 2>&1 &
+          echo $! > app.pid
+          for i in $(seq 1 60); do curl -sf localhost:8080/actuator/health >/dev/null && break; sleep 1; done
+          scripts/loadtest.sh http://localhost:8080/api/slow 2000
+          kill $(cat app.pid); sleep 3
+
+      - name: "WebFlux: Mono.delay, blocking on the event loop, boundedElastic"
+        run: |
+          java -jar reactive-demo/target/reactive-demo-0.0.1-SNAPSHOT.jar > reactive.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8081/slow >/dev/null && break; sleep 1; done
+          grep -m1 "Netty started" reactive.log || true
+          scripts/loadtest.sh http://localhost:8081/slow 2000
+          scripts/loadtest.sh http://localhost:8081/blocking 400
+          scripts/loadtest.sh http://localhost:8081/fixed 2000

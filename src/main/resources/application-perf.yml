@@ -1,0 +1,21 @@
+# Lab 13, task 4: a deliberately small Tomcat pool so the ceiling is easy to see.
+# Variant 8: delay 500 ms · pool 20 · concurrency 200  →  ceiling = 20 / 0.5 s = 40 req/s.
+# Virtual threads: start with --spring.threads.virtual.enabled=true (same profile, one change at a time).
+server:
+  tomcat:
+    threads:
+      max: 20
+    accept-count: 1000     # so that 200 concurrent connections queue instead of being refused
+
+spring:
+  threads:
+    virtual:
+      enabled: false
+
+app:
+  security:
+    permit-slow: true      # /api/slow is open ONLY in the perf profile — never in the merged default
+
+logging:
+  level:
+    root: WARN

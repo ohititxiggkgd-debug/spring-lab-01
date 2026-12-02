@@ -2,6 +2,7 @@ package kz.iitu.springlab.web;
 
 import jakarta.validation.Valid;
 import kz.iitu.springlab.review.ReviewDto;
+import kz.iitu.springlab.review.ReviewNotificationService;
 import kz.iitu.springlab.review.ReviewRequest;
 import kz.iitu.springlab.review.ReviewService;
 import org.springframework.http.HttpStatus;
@@ -16,9 +17,11 @@ import java.util.List;
 public class ReviewController {
 
     private final ReviewService reviews;
+    private final ReviewNotificationService notifications;
 
-    public ReviewController(ReviewService reviews) {
+    public ReviewController(ReviewService reviews, ReviewNotificationService notifications) {
         this.reviews = reviews;
+        this.notifications = notifications;
     }
 
     @GetMapping("/books/{bookId}/reviews")
@@ -28,9 +31,16 @@ public class ReviewController {
 
     @PostMapping("/books/{bookId}/reviews")
     @ResponseStatus(HttpStatus.CREATED)
-    public ReviewDto add(@PathVariable long bookId, @Valid @RequestBody ReviewRequest request, Principal principal) {
+    public ReviewDto add(@PathVariable long bookId, @Valid @RequestBody ReviewRequest request, Principal principal,
+                         @RequestParam(defaultValue = "false") boolean selfInvocation) {
         String reader = principal != null ? principal.getName() : "anonymous";
-        return reviews.add(bookId, reader, request);
+        ReviewDto saved = reviews.add(bookId, reader, request);
+        if (selfInvocation) {
+            notifications.newReviewViaSelfInvocation(saved.id());   // lab 13: broken on purpose — waits 2 s
+        } else {
+            notifications.newReview(saved.id());                    // @Async: returns immediately
+        }
+        return saved;
     }
 
     @DeleteMapping("/reviews/{id}")

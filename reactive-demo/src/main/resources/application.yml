@@ -1,0 +1,5 @@
+server:
+  port: 8081
+app:
+  slow:
+    delay: 500ms   # variant 8 — the same delay as /api/slow in the catalogue
