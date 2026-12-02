@@ -1,0 +1,6 @@
+$ curl -s 'http://localhost:8080/api/lab4/remove-twice/5'
+Removed item no. 5; Removed item no. 6
+
+INFO [nio-8080-exec-5] kz.iitu.springlab.aspect.LoggingAspect : [LOG] -> CatalogService.removeTwice(..) args=[5]
+INFO [nio-8080-exec-5] kz.iitu.springlab.aspect.TimingAspect : [TIME] CatalogService.removeTwice(..) — 0 ms
+INFO [nio-8080-exec-5] kz.iitu.springlab.aspect.LoggingAspect : [LOG] <- removeTwice returned Removed item no. 5; Removed item no. 6

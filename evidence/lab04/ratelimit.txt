@@ -1,0 +1,13 @@
+GET /api/lab4/item/1 -> 200
+GET /api/lab4/item/2 -> 200
+GET /api/lab4/item/3 -> 200
+GET /api/lab4/item/4 -> 200
+GET /api/lab4/item/5 -> 429
+$ curl -s 'http://localhost:8080/api/lab4/rate-limit'
+{"CatalogService.findById(..)":5}
+
+INFO [nio-8080-exec-2] k.iitu.springlab.aspect.RateLimitAspect : [RATE] CatalogService.findById(..) call 2/5 in the current minute
+INFO [nio-8080-exec-3] k.iitu.springlab.aspect.RateLimitAspect : [RATE] CatalogService.findById(..) call 3/5 in the current minute
+INFO [nio-8080-exec-4] k.iitu.springlab.aspect.RateLimitAspect : [RATE] CatalogService.findById(..) call 4/5 in the current minute
+INFO [nio-8080-exec-5] k.iitu.springlab.aspect.RateLimitAspect : [RATE] CatalogService.findById(..) call 5/5 in the current minute
+WARN [nio-8080-exec-6] k.iitu.springlab.aspect.RateLimitAspect : [RATE] CatalogService.findById(..) refused: 5 calls in the last minute

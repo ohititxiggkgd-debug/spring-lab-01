@@ -1,0 +1,25 @@
+$ docker run --rm --network host redis:7-alpine redis-cli FLUSHALL
+OK
+
+
+$ curl -s -u user:user123 http://localhost:8080/api/books/4/reviews
+[{"id":2,"bookId":4,"reader":"admin","rating":4,"text":"Classic science fiction","createdAt":"2026-12-02T13:42:10.285562Z"}]
+
+SQL selects on review in the log: 1
+
+$ curl -s -u user:user123 http://localhost:8080/api/books/4/reviews
+[{"id":2,"bookId":4,"reader":"admin","rating":4,"text":"Classic science fiction","createdAt":"2026-12-02T13:42:10.285562Z"}]
+
+SQL selects on review in the log: 0   <- second identical read: from Redis
+
+$ docker run --rm --network host redis:7-alpine redis-cli KEYS 'reviews*'
+reviews::4
+
+
+$ docker run --rm --network host redis:7-alpine redis-cli TTL reviews::4
+598
+
+
+$ curl -s -u admin:admin123 http://localhost:8080/actuator/caches
+{"cacheManagers":{"cacheManager":{"caches":{"reviews":{"target":"org.springframework.data.redis.cache.DefaultRedisCacheWriter"}}}}}
+

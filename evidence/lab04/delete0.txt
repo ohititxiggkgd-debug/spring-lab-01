@@ -1,0 +1,9 @@
+$ curl -s -i -X DELETE 'http://localhost:8080/api/lab4/item/0' | head -1
+HTTP/1.1 500 
+
+
+INFO [nio-8080-exec-3] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] start CATALOG_REMOVE at 2026-12-02T13:41:21.191934777Z
+INFO [nio-8080-exec-3] kz.iitu.springlab.aspect.LoggingAspect : [LOG] -> CatalogService.remove(..) args=[0]
+INFO [nio-8080-exec-3] kz.iitu.springlab.aspect.TimingAspect : [TIME] CatalogService.remove(..) — 0 ms
+WARN [nio-8080-exec-3] kz.iitu.springlab.aspect.LoggingAspect : [LOG] x- remove threw IllegalArgumentException: Invalid identifier: 0
+WARN [nio-8080-exec-3] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] CATALOG_REMOVE failure: Invalid identifier: 0

@@ -1,0 +1,19 @@
+$ psql -h localhost -U springlab -d springlab -c 'select username, password_hash, length(password_hash) as len, enabled from app_user order by id;'
+ username |                        password_hash                         | len | enabled 
+----------+--------------------------------------------------------------+-----+---------
+ user     | $2a$10$pxfREMCIWcX9lc2GUuW66ulxlIzOqCmAm3qS6icjkob54Wh9unOXS |  60 | t
+ admin    | $2a$10$YOYRmpAGYbQBnJh2dROnq.jSg4F7rr0Wrl5o9U8nZryDwsg7alAPa |  60 | t
+(2 rows)
+
+
+
+$ psql -h localhost -U springlab -d springlab -c 'select u.username, r.role from user_role r join app_user u on u.id = r.user_id order by 1,2;'
+ username | role  
+----------+-------
+ admin    | ADMIN
+ admin    | USER
+ user     | USER
+(3 rows)
+
+
+

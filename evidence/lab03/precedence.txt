@@ -1,0 +1,5 @@
+application.yml only: 3
+yml + APP_MAIL_RETRYCOUNT=7: 7
+yml + env 7 + -Dapp.mail.retry-count=5: 5
+yml + env 7 + --app.mail.retry-count=9: 9
+dev profile + env 7 + --app.mail.retry-count=9: 9

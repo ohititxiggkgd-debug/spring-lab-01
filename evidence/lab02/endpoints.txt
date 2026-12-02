@@ -1,0 +1,6 @@
+$ curl -s 'http://localhost:8080/api/lab2/notify?text=IITU'
+{"console":"console: IITU","beanNames":["console","email","html","noop"],"all":["console: IITU","email: IITU","<p>IITU</p>","noop"],"primary":"email: IITU"}
+
+$ curl -s 'http://localhost:8080/api/lab2/lifecycle'
+["2026-12-02 13:38:24 1. Constructor called","2026-12-02 13:38:24 2. @PostConstruct executed"]
+

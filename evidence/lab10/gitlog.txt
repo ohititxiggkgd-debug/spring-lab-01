@@ -1,0 +1,4 @@
+7f64d62 lab10: expect the relative /login redirect
+dc7105e Merge lab05 into lab10
+3dc21eb lab10: spring security, database users, bcrypt, roles, csrf; remember-me (variant 7)
+b04b122 labs 06-09 baseline: JPA entities, PostgreSQL, Flyway migrations, DTOs, validation, problem details

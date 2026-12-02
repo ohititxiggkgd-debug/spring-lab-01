@@ -1,0 +1,3 @@
+f8c0f89 lab01: add individual endpoint /api/case (variant 8), tests and report
+f7e0321 lab01: add REST controller with /api/hello and /api/info
+928cb0a docs: links to the pull requests of every lab

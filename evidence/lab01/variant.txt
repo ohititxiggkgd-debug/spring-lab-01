@@ -1,0 +1,18 @@
+$ curl -s 'http://localhost:8080/api/case?text=hello%20world'
+{"original":"hello world","upper":"HELLO WORLD","lower":"hello world","title":"Hello World"}
+
+$ curl -s 'http://localhost:8080/api/case?text=sPrInG%20bOoT'
+{"original":"sPrInG bOoT","upper":"SPRING BOOT","lower":"spring boot","title":"Spring Boot"}
+
+$ curl -s 'http://localhost:8080/api/case?text=iitu'
+{"original":"iitu","upper":"IITU","lower":"iitu","title":"Iitu"}
+
+$ curl -i -s 'http://localhost:8080/api/case'
+HTTP/1.1 400 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 02 Dec 2026 13:37:59 GMT
+Connection: close
+
+{"timestamp":"2026-12-02T13:37:59.906Z","status":400,"error":"Bad Request","path":"/api/case"}
+

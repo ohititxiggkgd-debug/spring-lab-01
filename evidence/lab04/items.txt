@@ -1,0 +1,8 @@
+$ curl -s 'http://localhost:8080/api/lab4/items?limit=5'
+["Item no. 1","Item no. 2","Item no. 3","Item no. 4","Item no. 5"]
+
+INFO [nio-8080-exec-1] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] start CATALOG_LIST at 2026-12-02T13:41:19.350431029Z args=[5]
+INFO [nio-8080-exec-1] kz.iitu.springlab.aspect.LoggingAspect : [LOG] -> CatalogService.findAll(..) args=[5]
+WARN [nio-8080-exec-1] kz.iitu.springlab.aspect.TimingAspect : [TIME] SLOW: CatalogService.findAll(..) — 301 ms
+INFO [nio-8080-exec-1] kz.iitu.springlab.aspect.LoggingAspect : [LOG] <- findAll returned [Item no. 1, Item no. 2, Item no. 3, Item no. 4, Item no. 5]
+INFO [nio-8080-exec-1] kz.iitu.springlab.aspect.AuditAspect : [AUDIT] CATALOG_LIST success

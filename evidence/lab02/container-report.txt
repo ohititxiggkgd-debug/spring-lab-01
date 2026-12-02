@@ -1,0 +1,3 @@
+INFO [main] k.iitu.springlab.config.ContainerReport : Bean definitions in total: 158
+INFO [main] k.iitu.springlab.config.ContainerReport : Notifier implementations: [console, email, html, noop]
+INFO [main] k.iitu.springlab.config.ContainerReport : Type of the notificationService bean: kz.iitu.springlab.notify.NotificationService

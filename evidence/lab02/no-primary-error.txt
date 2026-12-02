@@ -1,0 +1,18 @@
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in kz.iitu.springlab.notify.NotificationService required a single bean, but 4 were found:
+	- console: defined in URL [jar:nested:/home/runner/work/spring-lab-01/spring-lab-01/w/lab02/target/spring-lab-01-0.0.1-SNAPSHOT.jar/!BOOT-INF/classes/!/kz/iitu/springlab/notify/ConsoleNotifier.class]
+	- email: defined in URL [jar:nested:/home/runner/work/spring-lab-01/spring-lab-01/w/lab02/target/spring-lab-01-0.0.1-SNAPSHOT.jar/!BOOT-INF/classes/!/kz/iitu/springlab/notify/EmailNotifier.class]
+	- html: defined in URL [jar:nested:/home/runner/work/spring-lab-01/spring-lab-01/w/lab02/target/spring-lab-01-0.0.1-SNAPSHOT.jar/!BOOT-INF/classes/!/kz/iitu/springlab/notify/HtmlNotifier.class]
+	- noop: defined in URL [jar:nested:/home/runner/work/spring-lab-01/spring-lab-01/w/lab02/target/spring-lab-01-0.0.1-SNAPSHOT.jar/!BOOT-INF/classes/!/kz/iitu/springlab/notify/NoopNotifier.class]
+
+This may be due to missing parameter name information
+
+Action:
+Action:
+
+Consider marking one of the beans as @Primary, updating the consumer to accept multiple beans, or using @Qualifier to identify the bean that should be consumed
+

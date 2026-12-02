@@ -1,0 +1,9 @@
+$ curl -s -o /dev/null -w 'HTTP %{http_code} in %{time_total} s\n' -b /tmp/s -H 'X-CSRF-TOKEN: ' -H 'Content-Type: application/json' -X POST http://localhost:8080/api/books/4/reviews -d '{"rating":5,"text":"async"}'
+HTTP 403 in 0.005751 s
+
+
+
+$ curl -s -o /dev/null -w 'HTTP %{http_code} in %{time_total} s\n' -b /tmp/s -H 'X-CSRF-TOKEN: ' -H 'Content-Type: application/json' -X POST 'http://localhost:8080/api/books/4/reviews?selfInvocation=true' -d '{"rating":4,"text":"self-invocation"}'
+HTTP 403 in 0.005775 s
+
+

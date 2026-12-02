@@ -1,0 +1,2 @@
+8e6f4dc Merge lab04 into lab05
+3473d24 lab05: REST and MVC controllers, model, view, static resources; bulk create (variant 7)

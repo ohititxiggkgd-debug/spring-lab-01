@@ -1,0 +1,11 @@
+$ curl -s -b /tmp/a http://localhost:8080/books | grep -o '<input type="hidden" name="_csrf" value="[^"]*"/>' | head -1
+
+
+$ curl -s -i -b /tmp/a -X POST http://localhost:8080/books -d 'title=Forged&genre=NOVEL&year=2020' | head -1
+HTTP/1.1 403 
+
+
+$ curl -s -i -b /tmp/a -X POST http://localhost:8080/books -d "title=Genuine&genre=NOVEL&year=2020&_csrf=" | grep -E '^(HTTP|Location)'
+HTTP/1.1 403 
+
+

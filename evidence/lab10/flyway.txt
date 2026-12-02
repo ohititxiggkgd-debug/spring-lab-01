@@ -1,0 +1,7 @@
+INFO [main] o.f.core.internal.command.DbMigrate : Migrating schema "public" to version "1 - create book"
+INFO [main] o.f.core.internal.command.DbMigrate : Migrating schema "public" to version "2 - seed books"
+INFO [main] o.f.core.internal.command.DbMigrate : Migrating schema "public" to version "3 - create review"
+INFO [main] o.f.core.internal.command.DbMigrate : Migrating schema "public" to version "4 - seed reviews"
+INFO [main] o.f.core.internal.command.DbMigrate : Migrating schema "public" to version "5 - security"
+INFO [main] o.f.core.internal.command.DbMigrate : Migrating schema "public" to version "6 - remember me"
+INFO [main] o.f.core.internal.command.DbMigrate : Successfully applied 6 migrations to schema "public", now at version v6 (execution time 00:00.051s)

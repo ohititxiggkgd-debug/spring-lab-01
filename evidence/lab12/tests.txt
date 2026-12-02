@@ -1,0 +1,15 @@
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.17 s -- in kz.iitu.springlab.BookApiIntegrationTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.251 s -- in kz.iitu.springlab.config.AppPropertiesTest$DevProfile
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.107 s -- in kz.iitu.springlab.config.AppPropertiesTest$NoProfile
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.078 s -- in kz.iitu.springlab.config.AppPropertiesTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.740 s -- in kz.iitu.springlab.web.BookControllersTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.925 s -- in kz.iitu.springlab.web.BookControllerTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.642 s -- in kz.iitu.springlab.web.HelloControllerTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.129 s -- in kz.iitu.springlab.security.SecurityRulesTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.323 s -- in kz.iitu.springlab.catalog.CatalogueServiceTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.814 s -- in kz.iitu.springlab.catalog.BookRepositoryTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.636 s -- in kz.iitu.springlab.service.CatalogServiceAopTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in kz.iitu.springlab.notify.Lab2ContainerTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in kz.iitu.springlab.SpringLabApplicationTests
+Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS

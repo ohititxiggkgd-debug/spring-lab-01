@@ -1,0 +1,18 @@
+anonymous: GET / = 200 
+anonymous: GET /books = 302 http://localhost:8080/login
+anonymous: POST /books (with a token) = 403 
+anonymous: GET /admin = 302 http://localhost:8080/login
+anonymous: GET /nowhere = 302 http://localhost:8080/login
+login user/user123: 403 -> 
+user: GET / = 200 
+user: GET /books = 401 
+user: POST /books = 403 
+user: GET /admin = 401 
+user: GET /nowhere = 401 
+login admin/admin123: 403 -> 
+admin: GET / = 200 
+admin: GET /books = 401 
+admin: POST /books = 403 
+admin: GET /admin = 401 
+admin: GET /nowhere = 401 
+login user/wrong: 403 -> 

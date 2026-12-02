@@ -1,0 +1,21 @@
+$ curl -i -s -c /tmp/c5 -X POST http://localhost:8080/books -d 'title=Java Precisely&author=Sestoft&year=2016' | head -6
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=710012B50B8D712A4F9F5B0C4F721C24; Path=/; HttpOnly
+Location: http://localhost:8080/books;jsessionid=710012B50B8D712A4F9F5B0C4F721C24
+Content-Language: en
+Content-Length: 0
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+
+$ curl -s -b /tmp/c5 http://localhost:8080/books | grep -o '<p class="flash">[^<]*</p>'
+<p class="flash">Book «Java Precisely» has been added</p>
+
+
+$ curl -s -b /tmp/c5 http://localhost:8080/books | grep -c 'class="flash"'   # F5: the flash message is gone
+0
+
+
+$ curl -s http://localhost:8080/api/books | grep -o 'Java Precisely' | wc -l   # exactly one record created
+1
+
+

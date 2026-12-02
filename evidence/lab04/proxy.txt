@@ -1,0 +1,3 @@
+$ curl -s 'http://localhost:8080/api/lab4/proxy'
+{"isCglib":"true","isAopProxy":"true","superClass":"CatalogService","className":"kz.iitu.springlab.service.CatalogService$$SpringCGLIB$$1"}
+

@@ -1,0 +1,7 @@
+$ curl -s 'http://localhost:8080/api/lab4/item/7'
+Item no. 7
+
+INFO [nio-8080-exec-2] k.iitu.springlab.aspect.RateLimitAspect : [RATE] CatalogService.findById(..) call 1/5 in the current minute
+INFO [nio-8080-exec-2] kz.iitu.springlab.aspect.LoggingAspect : [LOG] -> CatalogService.findById(..) args=[7]
+INFO [nio-8080-exec-2] kz.iitu.springlab.aspect.TimingAspect : [TIME] CatalogService.findById(..) — 50 ms
+INFO [nio-8080-exec-2] kz.iitu.springlab.aspect.LoggingAspect : [LOG] <- findById returned Item no. 7

@@ -1,0 +1,7 @@
+0d60d22 lab13: measured evidence, report; wait for asynchronous cache eviction in the test
+5e5479f lab13: print hey latency percentiles (hey writes them as 50%%)
+3aed4a8 lab13: keep the scheduled cleanup from evicting the cache during the tests
+8dadbbb lab13: check the cache entry in Redis itself
+735c487 Merge lab12 into lab13
+0736b6a Merge lab12 evidence into lab13
+b7b65ad lab13: redis review cache, async notification, scheduled cleanup, virtual threads vs WebFlux (variant 8)

@@ -1,0 +1,5 @@
+ :: Spring Boot ::                (v4.1.0)
+INFO [main] kz.iitu.springlab.SpringLabApplication : Starting SpringLabApplication v0.0.1-SNAPSHOT using Java 25.0.5.1 with PID 3288 (/home/runner/work/spring-lab-01/spring-lab-01/w/lab01/target/spring-lab-01-0.0.1-SNAPSHOT.jar started by runner in /home/runner/work/spring-lab-01/spring-lab-01)
+INFO [main] o.s.boot.tomcat.TomcatWebServer : Tomcat initialized with port 8080 (http)
+INFO [main] o.s.boot.tomcat.TomcatWebServer : Tomcat started on port 8080 (http) with context path '/'
+INFO [main] kz.iitu.springlab.SpringLabApplication : Started SpringLabApplication in 2.336 seconds (process running for 2.955)

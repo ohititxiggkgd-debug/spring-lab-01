@@ -1,0 +1,13 @@
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Binding to target kz.iitu.springlab.config.AppProperties failed:
+
+    Property: app.mail.retryCount
+    Value: "99"
+    Reason: must be less than or equal to 10
+
+
+Action:

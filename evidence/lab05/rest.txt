@@ -1,0 +1,68 @@
+$ curl -i -s http://localhost:8080/api/books
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 209
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+[{"id":1,"title":"Effective Java","author":"Joshua Bloch","year":2018},{"id":2,"title":"Clean Code","author":"Robert Martin","year":2008},{"id":3,"title":"Spring in Action","author":"Craig Walls","year":2022}]
+
+$ curl -i -s 'http://localhost:8080/api/books?author=Bloch&limit=1'
+HTTP/1.1 200 
+Content-Type: application/json
+Content-Length: 71
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+[{"id":1,"title":"Effective Java","author":"Joshua Bloch","year":2018}]
+
+$ curl -i -s http://localhost:8080/api/books/1
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+{"id":1,"title":"Effective Java","author":"Joshua Bloch","year":2018}
+
+$ curl -i -s http://localhost:8080/api/books/999
+HTTP/1.1 404 
+Content-Length: 0
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+
+
+$ curl -i -s -X POST http://localhost:8080/api/books -H 'Content-Type: application/json' -d '{"title":"Pro Spring 6","author":"Cosmina","year":2023}'
+HTTP/1.1 201 
+Location: /api/books/4
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+{"id":4,"title":"Pro Spring 6","author":"Cosmina","year":2023}
+
+$ curl -i -s -X PUT http://localhost:8080/api/books/1 -H 'Content-Type: application/json' -d '{"title":"Effective Java, 3rd ed.","author":"Joshua Bloch","year":2018}'
+HTTP/1.1 200 
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+{"id":1,"title":"Effective Java, 3rd ed.","author":"Joshua Bloch","year":2018}
+
+$ curl -i -s -X PUT http://localhost:8080/api/books/999 -H 'Content-Type: application/json' -d '{"title":"X","author":"Y","year":2001}'
+HTTP/1.1 404 
+Content-Length: 0
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+
+
+$ curl -i -s -X DELETE http://localhost:8080/api/books/2
+HTTP/1.1 204 
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+
+
+$ curl -i -s -X DELETE http://localhost:8080/api/books/2
+HTTP/1.1 404 
+Content-Length: 0
+Date: Wed, 02 Dec 2026 13:41:38 GMT
+
+
+

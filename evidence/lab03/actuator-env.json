@@ -1,0 +1,49 @@
+{
+    "activeProfiles": [],
+    "defaultProfiles": [
+        "default"
+    ],
+    "property": {
+        "source": "commandLineArgs",
+        "value": "9"
+    },
+    "propertySources": [
+        {
+            "name": "server.ports"
+        },
+        {
+            "name": "commandLineArgs",
+            "property": {
+                "value": "9"
+            }
+        },
+        {
+            "name": "servletConfigInitParams"
+        },
+        {
+            "name": "servletContextInitParams"
+        },
+        {
+            "name": "systemProperties"
+        },
+        {
+            "name": "systemEnvironment"
+        },
+        {
+            "name": "random"
+        },
+        {
+            "name": "Config resource 'class path resource [application.yml]' via location 'optional:classpath:/'",
+            "property": {
+                "origin": "class path resource [application.yml] from spring-lab-01-0.0.1-SNAPSHOT.jar - 15:18",
+                "value": 3
+            }
+        },
+        {
+            "name": "applicationInfo"
+        },
+        {
+            "name": "Management Server"
+        }
+    ]
+}

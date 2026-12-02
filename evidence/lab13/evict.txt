@@ -1,0 +1,8 @@
+$ docker run --rm --network host redis:7-alpine redis-cli KEYS 'reviews*'   # the POST evicted the entry
+
+
+
+$ curl -s -u user:user123 http://localhost:8080/api/books/4/reviews | head -c 300
+[{"id":2,"bookId":4,"reader":"admin","rating":4,"text":"Classic science fiction","createdAt":"2026-12-02T13:42:10.285562Z"}]
+
+SQL selects on review in the log: 1   <- read after the write: SQL again

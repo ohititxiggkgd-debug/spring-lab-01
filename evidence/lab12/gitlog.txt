@@ -1,0 +1,4 @@
+e4365f0 lab12: correct the em.flush() explanation (IDENTITY inserts on persist)
+ad4b96b lab12: evidence file and report
+17d0653 lab12: cover the null-query branch found yellow in the JaCoCo report
+7055b3c lab12: unit, slice and integration tests with JaCoCo coverage (variant 8: CatalogueService)

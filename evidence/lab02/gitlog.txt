@@ -1,0 +1,1 @@
+29036d7 lab02: IoC container, DI, scopes and bean lifecycle; html notifier (variant 8), tests and report

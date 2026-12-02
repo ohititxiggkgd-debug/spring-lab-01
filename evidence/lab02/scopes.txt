@@ -1,0 +1,6 @@
+$ curl -s 'http://localhost:8080/api/lab2/scopes'
+{"office":1562184395,"injectedDirectly":["9297860b","9297860b"],"viaProvider":["ade3d06d","76a96137"]}
+
+$ curl -s 'http://localhost:8080/api/lab2/scopes'
+{"office":1562184395,"injectedDirectly":["9297860b","9297860b"],"viaProvider":["2083c617","4e9e27cd"]}
+

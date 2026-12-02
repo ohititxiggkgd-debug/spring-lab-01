@@ -1,0 +1,4 @@
+13:43:41.962 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+13:43:44.319 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+13:43:44.390 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: 558fafe208e65eae3daf624168678e51c565deeb721163d368fd2e3ae810c3f6
+13:43:45.838 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT1.519258436S

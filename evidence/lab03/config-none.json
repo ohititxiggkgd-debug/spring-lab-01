@@ -1,0 +1,17 @@
+{
+    "owner": "Myrzabasov Yerasyl",
+    "group": "IS-2501",
+    "mailFrom": "no-reply@iitu.kz",
+    "mailRetryCount": 3,
+    "mailTimeout": "PT5S",
+    "mailEnabled": true,
+    "exportFormats": [
+        "csv",
+        "xlsx",
+        "pdf"
+    ],
+    "exportMaxRows": 50000,
+    "serverPort": "8080",
+    "activeProfiles": [],
+    "banner": "no profile is active"
+}

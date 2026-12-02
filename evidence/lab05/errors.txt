@@ -1,0 +1,15 @@
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/books/abc
+400
+
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/nothing
+404
+
+$ curl -s -o /dev/null -w '%{http_code}' -X DELETE http://localhost:8080/api/books
+405
+
+$ curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8080/api/books -H 'Content-Type: text/plain' -d hello
+415
+
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/api/books -H 'Accept: application/xml'
+406
+

@@ -1,0 +1,2 @@
+f98c6b0 lab03: assert the validation failure by exception type
+f2ae43c lab03: YAML config, profiles, typed properties, actuator; app.export (variant 8)
