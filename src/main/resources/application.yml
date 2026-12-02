@@ -1,0 +1,36 @@
+# Shared configuration. The active profile is NOT set here: it is chosen at start-up.
+spring:
+  application:
+    name: spring-lab
+
+server:
+  port: 8080
+
+app:
+  owner: Myrzabasov Yerasyl
+  group: IS-2501
+  date-pattern: yyyy-MM-dd HH:mm:ss
+  mail:
+    from: no-reply@iitu.kz
+    retry-count: 3
+    timeout: 5s
+    enabled: true
+  # individual assignment, variant 8
+  export:
+    formats: [csv, xlsx, pdf]
+    max-rows: 50000
+
+logging:
+  level:
+    kz.iitu: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,env,configprops,conditions
+  endpoint:
+    env:
+      show-values: always        # teaching project: show values in /actuator/env
+    configprops:
+      show-values: always
